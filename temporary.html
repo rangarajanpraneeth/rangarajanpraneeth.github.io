@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Document</title>
+
+   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css">
+   <style>
+      *,
+      *::before,
+      *::after {
+         box-sizing: border-box;
+         margin: 0;
+         padding: 0;
+         -webkit-font-smoothing: antialiased;
+         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+         line-height: 1;
+         user-select: none;
+      }
+
+      ::-webkit-scrollbar {
+         display: none;
+      }
+
+      body {
+         background-color: black;
+         color: white;
+         overflow-x: hidden;
+      }
+
+      .landing {
+         padding: 2rem;
+         width: 100vw;
+         height: 100vh;
+      }
+
+      .about {
+         padding: 0 4rem;
+         width: 100vw;
+         /* position: relative; */
+      }
+
+      .about__stage {
+         /* width: 100%; */
+         height: 100vh;
+         position: sticky;
+         top: 0;
+         display: flex;
+         align-items: center;
+      }
+
+      .about__text {
+         font-size: clamp(3rem, 4vw, 5rem);
+         font-weight: 300;
+         /* line-height: 1.25; */
+         color: #191919;
+      }
+
+      /* .about__text .word {
+         display: inline-block;
+         white-space: nowrap;
+      }
+
+      .about__text .char {
+         display: inline-block;
+      } */
+
+      @media (max-width: 600px) {}
+   </style>
+</head>
+
+<body>
+   <div class="landing"></div>
+   <div class="about">
+      <div class="about__stage">
+         <div class="about__text">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur ducimus est, iure quis aliquid,
+            similique
+            ipsam excepturi, sed numquam voluptas ipsum id maiores blanditiis doloribus consectetur quaerat ab nam
+            illum.
+         </div>
+      </div>
+   </div>
+
+   <div class="landing"></div>
+
+   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
+   <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
+   <script>
+      // const COLORS = { dark: '#222222', orange: '#ff4400', revealed: '#ffffff' };
+      // const GRADIENT = { leading: 3, solid: 4, trailing: 3 };
+      // const SCROLL_PER_CHAR = 12;
+
+      // gsap.registerPlugin(ScrollTrigger, SplitText);
+      // const lenis = new Lenis({ lerp: 0.05, wheelMultiplier: 0.5 });
+      // lenis.on('scroll', ScrollTrigger.update);
+      // gsap.ticker.add(time => lenis.raf(time * 1000));
+      // gsap.ticker.lagSmoothing(0);
+
+      // const hexRgb = h => {
+      //    const v = parseInt(h.slice(1), 16);
+      //    return { r: (v >> 16), g: (v >> 8) & 255, b: v & 255 };
+      // };
+      // const rgbStr = ({ r, g, b }) => `rgb(${r}, ${g}, ${b})`;
+      // const lerpRgb = (a, b, t) => ({
+      //    r: Math.round(a.r + (b.r - a.r) * t),
+      //    g: Math.round(a.g + (b.g - a.g) * t),
+      //    b: Math.round(a.b + (b.b - a.b) * t)
+      // });
+
+      // const palette = {
+      //    dark: hexRgb(COLORS.dark),
+      //    orange: hexRgb(COLORS.orange),
+      //    revealed: hexRgb(COLORS.revealed)
+      // };
+
+      // document.fonts.ready.then(() => {
+      //    const chars = new SplitText('.about__text', { type: 'words, chars' }).chars;
+      //    const total = chars.length;
+      //    const { leading, solid, trailing } = GRADIENT;
+      //    const width = leading + solid + trailing;
+      //    const scrollDistance = (total + width) * SCROLL_PER_CHAR;
+
+      //    document.querySelector('.about').style.height = `calc(100vh + ${scrollDistance}px)`;
+      //    chars.forEach(c => (c.style.color = rgbStr(palette.dark)));
+
+      //    ScrollTrigger.create({
+      //       trigger: '.about',
+      //       start: 'top top',
+      //       end: `+=${scrollDistance}`,
+      //       scrub: true,
+      //       onUpdate: self => {
+      //          const pos = self.progress * (total + width);
+      //          for (let i = 0; i < total; i++) {
+      //             const d = pos - i;
+      //             let col = palette.dark;
+      //             if (d > 0 && d < leading) col = lerpRgb(palette.dark, palette.orange, d / leading);
+      //             else if (d >= leading && d < leading + solid) col = palette.orange;
+      //             else if (d >= leading + solid && d < width) col = lerpRgb(palette.orange, palette.revealed, (d - leading - solid) / trailing);
+      //             else if (d >= width) col = palette.revealed;
+      //             chars[i].style.color = rgbStr(col);
+      //          }
+      //       }
+      //    });
+
+      //    ScrollTrigger.refresh();
+      // });
+
+
+      const COLORS = { dark: '#222222', orange: '#aaff00', revealed: '#ffffff' };
+      const GRADIENT = { leading: 3, solid: 4, trailing: 3 };
+      const SCROLL_PER_CHAR = 12;
+
+      gsap.registerPlugin(ScrollTrigger, SplitText);
+      const lenis = new Lenis({ lerp: 0.05, wheelMultiplier: 0.5 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(time => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+
+      const hexRgb = h => {
+         const v = parseInt(h.slice(1), 16);
+         return { r: v >> 16, g: (v >> 8) & 255, b: v & 255 };
+      };
+      const rgbStr = ({ r, g, b }) => `rgb(${r}, ${g}, ${b})`;
+      const lerpRgb = (a, b, t) => ({
+         r: Math.round(a.r + (b.r - a.r) * t),
+         g: Math.round(a.g + (b.g - a.g) * t),
+         b: Math.round(a.b + (b.b - a.b) * t)
+      });
+
+      const palette = {
+         dark: hexRgb(COLORS.dark),
+         orange: hexRgb(COLORS.orange),
+         revealed: hexRgb(COLORS.revealed)
+      };
+
+      document.fonts.ready.then(() => {
+         const chars = new SplitText('.about__text', { type: 'words, chars' }).chars;
+         const total = chars.length;
+         const { leading, solid, trailing } = GRADIENT;
+         const width = leading + solid + trailing;
+         const scrollDistance = (total + width) * SCROLL_PER_CHAR;
+
+         document.querySelector('.about').style.height = `calc(100vh + ${scrollDistance}px)`;
+         chars.forEach(c => (c.style.color = rgbStr(palette.dark)));
+
+         ScrollTrigger.create({
+            trigger: '.about',
+            start: 'top top',
+            end: `+=${scrollDistance}`,
+            scrub: true,
+            onUpdate: self => {
+               const pos = self.progress * (total + width);
+               for (let i = 0; i < total; i++) {
+                  const d = pos - i;
+                  let col = palette.dark;
+                  if (d > 0 && d < leading) col = lerpRgb(palette.dark, palette.orange, d / leading);
+                  else if (d >= leading && d < leading + solid) col = palette.orange;
+                  else if (d >= leading + solid && d < width) col = lerpRgb(palette.orange, palette.revealed, (d - leading - solid) / trailing);
+                  else if (d >= width) col = palette.revealed;
+                  chars[i].style.color = rgbStr(col);
+               }
+            }
+         });
+
+         ScrollTrigger.refresh();
+      });
+   </script>
+</body>
+
+</html>
